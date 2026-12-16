@@ -1,0 +1,11 @@
+# Compiled Java files & Maven build output
+target/
+*.class
+
+# Sensitive local config with MySQL password
+backend/src/main/resources/application.properties
+
+# VS Code & OS clutter
+.vscode/
+.DS_Store
+Thumbs.db

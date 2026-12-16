@@ -1,8 +1,16 @@
 package com.expensetracker.backend.entity;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "expenses")
@@ -18,7 +26,7 @@ public class Expense {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal amount;
 
-    @Column(name = "expence_date", nullable = false)
+    @Column(name = "expense_date", nullable = false)
     private LocalDate expenseDate;
 
     @Column(length=255)
@@ -37,10 +45,10 @@ public class Expense {
     public void setTitle(String title) { this.title = title; }
 
     public BigDecimal getAmount() { return amount; }
-    public void getAmount(BigDecimal amount) { this.amount = amount; }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
 
     public LocalDate getExpenseDate() {return expenseDate; }
-    public void setExpkoenseDate(LocalDate expenseDate) { this.expenseDate = expenseDate; }
+    public void setExpenseDate(LocalDate expenseDate) { this.expenseDate = expenseDate; }
 
     public String getNotes() { return notes; }
     public void setNotes(String notes) {this.notes = notes; }

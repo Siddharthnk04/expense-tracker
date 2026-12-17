@@ -7,7 +7,8 @@ import ExpenseList from "./components/ExpenseList";
 import SummaryPanel from "./components/SummaryPanel";
 import "./App.css";
 
-const API_BASE = "http://localhost:8080/api";
+const API_HOST = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+const API_BASE = `${API_HOST}/api`;
 
 function App() {
   const [token, setToken] = useState(() => localStorage.getItem("token"));

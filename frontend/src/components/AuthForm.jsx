@@ -1,7 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
-const AUTH_API = "http://localhost:8080/api/auth";
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+const AUTH_API = `${API_BASE}/api/auth`;
 
 function AuthForm({ onAuthSuccess }) {
   const [isLogin, setIsLogin] = useState(true);

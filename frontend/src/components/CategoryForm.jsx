@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+
 function CategoryForm({ onCategoryAdded }) {
   const [name, setName] = useState("");
   const [monthlyBudget, setMonthlyBudget] = useState("");
@@ -11,7 +13,7 @@ function CategoryForm({ onCategoryAdded }) {
     setError("");
 
     try {
-      await axios.post("http://localhost:8080/api/categories", {
+      await axios.post(`${API_BASE}/api/categories`, {
         name: name.trim(),
         monthlyBudget: monthlyBudget ? parseFloat(monthlyBudget) : null,
       });

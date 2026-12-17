@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+
 function ExpenseList({
   expenses,
   categories,
@@ -28,7 +30,7 @@ function ExpenseList({
   const handleSaveEdit = async (id) => {
     try {
       await axios.put(
-        `http://localhost:8080/api/expenses/${id}?categoryId=${editCategoryId}`,
+        `${API_BASE}/api/expenses/${id}?categoryId=${editCategoryId}`,
         {
           title: editTitle.trim(),
           amount: parseFloat(editAmount),
@@ -45,7 +47,7 @@ function ExpenseList({
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:8080/api/expenses/${id}`);
+      await axios.delete(`${API_BASE}/api/expenses/${id}`);
       onExpenseDeleted();
     } catch (err) {
       console.error("Failed to delete expense:", err);

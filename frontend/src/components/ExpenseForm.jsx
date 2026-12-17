@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+
 function ExpenseForm({ categories, onExpenseAdded }) {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
@@ -22,7 +24,7 @@ function ExpenseForm({ categories, onExpenseAdded }) {
 
     try {
       await axios.post(
-        `http://localhost:8080/api/expenses?categoryId=${categoryId}`,
+        `${API_BASE}/api/expenses?categoryId=${categoryId}`,
         {
           title: title.trim(),
           amount: parseFloat(amount),

@@ -4,3 +4,6 @@ spring.datasource.password=YOUR_PASSWORD
 
 spring.jpa.hibernate.ddl-auto=validate
 spring.jpa.show-sql=true
+
+jwt.secret=YOUR_256_BIT_SECRET_KEY
+jwt.expiration=86400000
